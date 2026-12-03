@@ -6,6 +6,8 @@ const en = {
   "header.search": "Search",
 
   "nav.home": "Home",
+  "nav.menu": "Menu",
+  "theme.toggleMode": "Toggle color mode",
   "nav.aboutUs": "About Us",
   "nav.admin": "Admin",
   "header.account": "Account",
@@ -388,6 +390,8 @@ const bg: Dictionary = {
   "header.search": "Търсене",
 
   "nav.home": "Начало",
+  "nav.menu": "Меню",
+  "theme.toggleMode": "Превключване на темата",
   "nav.aboutUs": "За нас",
   "nav.admin": "Администрация",
   "header.account": "Профил",

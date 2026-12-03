@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Alert, TextField } from "@mui/material";
+import Alert from "@mui/material/Alert";
+import TextField from "@mui/material/TextField";
 import { useForm } from "react-hook-form";
-import { AdminFormShell } from "../components/AdminFormShell.tsx";
+import { AdminFormShell } from "../../features/admin/components/AdminFormShell.tsx";
 import { useLanguage } from "../../i18n/useLanguage.ts";
 import { useUser } from "../../context/useUser.ts";
 import { createNewsIssue } from "../../api/newsApi.ts";
@@ -80,7 +81,7 @@ export function CreateEventPage() {
       })}
     >
       {saved && (
-        <Alert severity="success" onClose={() => setSaved(false)}>
+        <Alert severity="success" role="status" onClose={() => setSaved(false)}>
           {t("admin.eventCreated")}
         </Alert>
       )}
@@ -140,6 +141,7 @@ export function CreateEventPage() {
       <TextField
         label={t("account.photoUrl")}
         fullWidth
+        autoComplete="off"
         {...register("imageUrl")}
       />
     </AdminFormShell>

@@ -1,4 +1,7 @@
-import { Button, Container, Stack, Typography } from "@mui/material";
+import Button from "@mui/material/Button";
+import Container from "@mui/material/Container";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
 import { Link } from "react-router";
 import { useLanguage } from "../../i18n/useLanguage.ts";
 
@@ -10,6 +13,8 @@ export function NotFoundPage() {
       <Stack spacing={2} sx={{ alignItems: "center", textAlign: "center" }}>
         <Typography
           variant="h1"
+          component="div"
+          aria-hidden="true"
           sx={{
             fontWeight: 800,
             color: "primary.main",

@@ -1,36 +1,32 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import {
-  Alert,
-  Avatar,
-  Box,
-  Button,
-  Chip,
-  CircularProgress,
-  Container,
-  Divider,
-  Grid,
-  Link as MuiLink,
-  List,
-  ListItem,
-  ListItemIcon,
-  Paper,
-  Stack,
-  Typography,
-} from "@mui/material";
-import {
-  ArrowBack,
-  CheckCircle,
-  DeleteOutlined,
-  EditOutlined,
-  Language,
-  LocationCity,
-  MailOutlined,
-  PhoneOutlined,
-  PictureAsPdf,
-  Public,
-  School,
-} from "@mui/icons-material";
+import Alert from "@mui/material/Alert";
+import Avatar from "@mui/material/Avatar";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Chip from "@mui/material/Chip";
+import CircularProgress from "@mui/material/CircularProgress";
+import Container from "@mui/material/Container";
+import Divider from "@mui/material/Divider";
+import Grid from "@mui/material/Grid";
+import MuiLink from "@mui/material/Link";
+import List from "@mui/material/List";
+import ListItem from "@mui/material/ListItem";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
+import ArrowBack from "@mui/icons-material/ArrowBack";
+import CheckCircle from "@mui/icons-material/CheckCircle";
+import DeleteOutlined from "@mui/icons-material/DeleteOutlined";
+import EditOutlined from "@mui/icons-material/EditOutlined";
+import Language from "@mui/icons-material/Language";
+import LocationCity from "@mui/icons-material/LocationCity";
+import MailOutlined from "@mui/icons-material/MailOutlined";
+import PhoneOutlined from "@mui/icons-material/PhoneOutlined";
+import PictureAsPdf from "@mui/icons-material/PictureAsPdf";
+import Public from "@mui/icons-material/Public";
+import School from "@mui/icons-material/School";
 import { Link, useNavigate, useParams } from "react-router";
 import { deleteProfessor, fetchProfessor } from "../../api/professorsApi.ts";
 import type { BilingualText, Professor } from "../../api/professorsApi.ts";
@@ -238,7 +234,7 @@ export function TeacherDetailPage() {
             sx={{ alignItems: { xs: "flex-start", md: "center" }, justifyContent: "space-between", flexWrap: "wrap" }}
           >
             <Stack direction="row" spacing={2.5} sx={{ alignItems: "center", flexWrap: "wrap" }}>
-              <Avatar src={photo || undefined} alt={name} sx={{ width: 88, height: 88, fontSize: 30, bgcolor: avatarColors[0] }}>
+              <Avatar src={photo || undefined} alt={name} slotProps={{ img: { width: 88, height: 88 } }} sx={{ width: 88, height: 88, fontSize: 30, bgcolor: avatarColors[0] }}>
                 {initials}
               </Avatar>
               <Box>

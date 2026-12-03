@@ -1,6 +1,13 @@
-import { Box, Button, Chip, Container, Grid, Paper, Stack, Typography } from "@mui/material";
-import { OpenInNew } from "@mui/icons-material";
-import { PageHero } from "../../components/layout/PageHero.tsx";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Chip from "@mui/material/Chip";
+import Container from "@mui/material/Container";
+import Grid from "@mui/material/Grid";
+import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
+import OpenInNew from "@mui/icons-material/OpenInNew";
+import { PageHero } from "../../features/layout/components/PageHero.tsx";
 import { systemServices } from "../../data/systems.ts";
 import { useLanguage } from "../../i18n/useLanguage.ts";
 

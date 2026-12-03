@@ -1,13 +1,12 @@
-import { useState } from "react";
-import { Alert, TextField } from "@mui/material";
+import { useEffect, useState } from "react";
+import Alert from "@mui/material/Alert";
+import TextField from "@mui/material/TextField";
 import { useForm } from "react-hook-form";
-import { AdminFormShell } from "../components/AdminFormShell.tsx";
+import { AdminFormShell } from "../../features/admin/components/AdminFormShell.tsx";
 import { useLanguage } from "../../i18n/useLanguage.ts";
 import { useUser } from "../../context/useUser.ts";
-import { updateNewsIssue } from "../../api/newsApi.ts";
+import { fetchNewsIssue, updateNewsIssue } from "../../api/newsApi.ts";
 import { useNavigate, useParams } from "react-router";
-import { useEffect } from "react";
-import { fetchNewsIssue } from "../../api/newsApi.ts";
 
 interface EventFormValues {
   newspaperNameBg: string;
@@ -106,7 +105,7 @@ export function EditEventPage() {
       })}
     >
       {saved && (
-        <Alert severity="success" onClose={() => setSaved(false)}>
+        <Alert severity="success" role="status" onClose={() => setSaved(false)}>
           {t("admin.eventCreated")}
         </Alert>
       )}
@@ -166,6 +165,7 @@ export function EditEventPage() {
       <TextField
         label={t("account.photoUrl")}
         fullWidth
+        autoComplete="off"
         {...register("imageUrl")}
       />
     </AdminFormShell>

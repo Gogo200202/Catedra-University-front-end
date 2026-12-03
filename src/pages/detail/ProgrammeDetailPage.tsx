@@ -1,6 +1,17 @@
 import type { ReactNode } from "react";
-import { Box, Chip, Container, List, ListItem, ListItemIcon, Paper, Stack, Typography } from "@mui/material";
-import { ArrowBack, CheckCircle, School, Schedule } from "@mui/icons-material";
+import Box from "@mui/material/Box";
+import Chip from "@mui/material/Chip";
+import Container from "@mui/material/Container";
+import List from "@mui/material/List";
+import ListItem from "@mui/material/ListItem";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
+import ArrowBack from "@mui/icons-material/ArrowBack";
+import CheckCircle from "@mui/icons-material/CheckCircle";
+import Schedule from "@mui/icons-material/Schedule";
+import School from "@mui/icons-material/School";
 import { Link, useParams } from "react-router";
 import { programmes } from "../../data/programmes.ts";
 import type { ProgrammeLevel } from "../../data/programmes.ts";
@@ -38,7 +49,7 @@ export function ProgrammeDetailPage() {
   if (!programme || !level) {
     return (
       <Container sx={{ py: 8 }}>
-        <Typography variant="h5" sx={{ color: "primary.main", fontWeight: 700 }}>
+        <Typography variant="h5" component="h1" sx={{ color: "primary.main", fontWeight: 700 }}>
           {t("education.notFound")}
         </Typography>
         <Link to="/education" style={{ color: "#ef6c00", fontWeight: 600 }}>

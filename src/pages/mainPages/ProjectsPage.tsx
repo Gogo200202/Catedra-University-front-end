@@ -1,18 +1,16 @@
 import { useEffect, useState } from "react";
-import {
-  Box,
-  Chip,
-  CircularProgress,
-  Container,
-  Grid,
-  Pagination,
-  Paper,
-  Stack,
-  TextField,
-  Typography,
-} from "@mui/material";
+import Box from "@mui/material/Box";
+import Chip from "@mui/material/Chip";
+import CircularProgress from "@mui/material/CircularProgress";
+import Container from "@mui/material/Container";
+import Grid from "@mui/material/Grid";
+import Pagination from "@mui/material/Pagination";
+import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
+import TextField from "@mui/material/TextField";
+import Typography from "@mui/material/Typography";
 import { Link } from "react-router";
-import { PageHero } from "../../components/layout/PageHero.tsx";
+import { PageHero } from "../../features/layout/components/PageHero.tsx";
 import { fetchResearchProjects } from "../../api/researchApi.ts";
 import type { ResearchProject } from "../../api/researchApi.ts";
 import { useLanguage } from "../../i18n/useLanguage.ts";
@@ -61,8 +59,10 @@ export function ProjectsPage() {
       <Container sx={{ py: 5 }}>
         <TextField
           fullWidth
+          name="search"
           value={search}
           label={t("research.searchProjects")}
+          slotProps={{ htmlInput: { "aria-label": t("research.searchProjects"), autoComplete: "off" } }}
           onChange={(event) => handleSearch(event.target.value)}
           sx={{ mb: 3 }}
         />

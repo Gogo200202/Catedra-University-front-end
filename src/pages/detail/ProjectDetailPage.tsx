@@ -1,6 +1,14 @@
 import { useEffect, useState } from "react";
-import { Box, Chip, CircularProgress, Container, Divider, Paper, Stack, Typography } from "@mui/material";
-import { ArrowBack, BusinessCenterOutlined } from "@mui/icons-material";
+import Box from "@mui/material/Box";
+import Chip from "@mui/material/Chip";
+import CircularProgress from "@mui/material/CircularProgress";
+import Container from "@mui/material/Container";
+import Divider from "@mui/material/Divider";
+import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
+import ArrowBack from "@mui/icons-material/ArrowBack";
+import BusinessCenterOutlined from "@mui/icons-material/BusinessCenterOutlined";
 import { Link, useParams } from "react-router";
 import { fetchResearchProject } from "../../api/researchApi.ts";
 import type { ResearchProject } from "../../api/researchApi.ts";

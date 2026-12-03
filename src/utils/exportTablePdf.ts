@@ -26,13 +26,12 @@ export interface TablePdfOptions {
 }
 
 export async function exportTablePdf(options: TablePdfOptions): Promise<void> {
-  const [{ jsPDF }, autoTableModule] = await Promise.all([
+  const [{ jsPDF }, autoTableModule, font] = await Promise.all([
     import("jspdf"),
     import("jspdf-autotable"),
+    loadRobotoBase64(),
   ]);
   const autoTable = autoTableModule.default;
-
-  const font = await loadRobotoBase64();
   const doc = new jsPDF({
     orientation: options.orientation ?? "portrait",
     unit: "pt",

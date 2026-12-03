@@ -1,7 +1,18 @@
-import { Alert, Box, Card, CardActionArea, CardContent, Container, Grid, Stack, Typography } from "@mui/material";
-import { ArrowForward, CalendarMonth, PersonAdd, School } from "@mui/icons-material";
+import Alert from "@mui/material/Alert";
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardActionArea from "@mui/material/CardActionArea";
+import CardContent from "@mui/material/CardContent";
+import Container from "@mui/material/Container";
+import Grid from "@mui/material/Grid";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
+import ArrowForward from "@mui/icons-material/ArrowForward";
+import CalendarMonth from "@mui/icons-material/CalendarMonth";
+import PersonAdd from "@mui/icons-material/PersonAdd";
+import School from "@mui/icons-material/School";
 import { Link } from "react-router";
-import { PageHero } from "../../components/layout/PageHero.tsx";
+import { PageHero } from "../../features/layout/components/PageHero.tsx";
 import { useLanguage } from "../../i18n/useLanguage.ts";
 import { useUser } from "../../context/useUser.ts";
 
@@ -64,7 +75,7 @@ export function AdminPanelPage() {
                         >
                           <Icon />
                         </Box>
-                        <Typography variant="h6" sx={{ fontWeight: 700, color: "primary.main" }}>
+                        <Typography variant="h6" component="h2" sx={{ fontWeight: 700, color: "primary.main" }}>
                           {t(labelKey)}
                         </Typography>
                         <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", color: "secondary.main" }}>

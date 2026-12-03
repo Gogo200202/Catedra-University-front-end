@@ -1,23 +1,26 @@
 import { useMemo, useState } from "react";
-import {
-  Accordion,
-  AccordionDetails,
-  AccordionSummary,
-  Box,
-  Button,
-  Chip,
-  Container,
-  Paper,
-  Stack,
-  Typography,
-} from "@mui/material";
+import Accordion from "@mui/material/Accordion";
+import AccordionDetails from "@mui/material/AccordionDetails";
+import AccordionSummary from "@mui/material/AccordionSummary";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Chip from "@mui/material/Chip";
+import Container from "@mui/material/Container";
+import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
 import {
   DataGrid,
   useGridApiRef,
 } from "@mui/x-data-grid";
 import type { GridColDef } from "@mui/x-data-grid";
-import { Download, Engineering, ExpandMore, PictureAsPdf, School, Science } from "@mui/icons-material";
-import { PageHero } from "../../components/layout/PageHero.tsx";
+import Download from "@mui/icons-material/Download";
+import Engineering from "@mui/icons-material/Engineering";
+import ExpandMore from "@mui/icons-material/ExpandMore";
+import PictureAsPdf from "@mui/icons-material/PictureAsPdf";
+import School from "@mui/icons-material/School";
+import Science from "@mui/icons-material/Science";
+import { PageHero } from "../../features/layout/components/PageHero.tsx";
 import {
   kstBachelorCurriculum,
   kstDoctoralCurriculum,

@@ -1,6 +1,7 @@
-import { Container, Typography } from "@mui/material";
+import Container from "@mui/material/Container";
+import Typography from "@mui/material/Typography";
 import { useParams } from "react-router";
-import { ProgrammesLevelPage } from "../components/ProgrammesLevelPage.tsx";
+import { ProgrammesLevelPage } from "../../features/education/components/ProgrammesLevelPage.tsx";
 import { useLanguage } from "../../i18n/useLanguage.ts";
 
 const levelPages = {

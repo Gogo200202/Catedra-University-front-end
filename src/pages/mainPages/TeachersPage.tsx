@@ -1,21 +1,21 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  Avatar,
-  Box,
-  Chip,
-  CircularProgress,
-  Container,
-  InputAdornment,
-  Pagination,
-  Paper,
-  Stack,
-  TextField,
-  ToggleButton,
-  ToggleButtonGroup,
-  Typography,
-} from "@mui/material";
-import { MailOutlined, Room, Search as SearchIcon } from "@mui/icons-material";
-import { PageHero } from "../../components/layout/PageHero.tsx";
+import Avatar from "@mui/material/Avatar";
+import Box from "@mui/material/Box";
+import Chip from "@mui/material/Chip";
+import CircularProgress from "@mui/material/CircularProgress";
+import Container from "@mui/material/Container";
+import InputAdornment from "@mui/material/InputAdornment";
+import Pagination from "@mui/material/Pagination";
+import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
+import TextField from "@mui/material/TextField";
+import ToggleButton from "@mui/material/ToggleButton";
+import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
+import Typography from "@mui/material/Typography";
+import MailOutlined from "@mui/icons-material/MailOutlined";
+import Room from "@mui/icons-material/Room";
+import SearchIcon from "@mui/icons-material/Search";
+import { PageHero } from "../../features/layout/components/PageHero.tsx";
 import { Link } from "react-router";
 import { fetchProfessors } from "../../api/professorsApi.ts";
 import type { Professor } from "../../api/professorsApi.ts";
@@ -117,10 +117,15 @@ export function TeachersPage() {
         >
           <TextField
             size="small"
+            name="search"
             placeholder={t("teachers.searchPlaceholder")}
             value={query}
             onChange={(event) => handleSearch(event.target.value)}
             slotProps={{
+              htmlInput: {
+                "aria-label": t("teachers.searchPlaceholder"),
+                autoComplete: "off",
+              },
               input: {
                 startAdornment: (
                   <InputAdornment position="start">
@@ -211,6 +216,7 @@ export function TeachersPage() {
                         <Avatar
                           src={photo || undefined}
                           alt={name}
+                          slotProps={{ img: { width: 52, height: 52 } }}
                           sx={{ bgcolor: avatarColors[index % avatarColors.length], width: 52, height: 52 }}
                         >
                           {name.split(/\s+/).filter(Boolean).map((part) => part[0]).slice(0, 2).join("")}

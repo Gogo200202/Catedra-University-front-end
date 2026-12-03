@@ -1,6 +1,15 @@
 import { useEffect, useState } from "react";
-import { Box, Chip, CircularProgress, Container, Divider, Link as MuiLink, Paper, Stack, Typography } from "@mui/material";
-import { ArrowBack, MenuBookOutlined } from "@mui/icons-material";
+import Box from "@mui/material/Box";
+import Chip from "@mui/material/Chip";
+import CircularProgress from "@mui/material/CircularProgress";
+import Container from "@mui/material/Container";
+import Divider from "@mui/material/Divider";
+import MuiLink from "@mui/material/Link";
+import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
+import ArrowBack from "@mui/icons-material/ArrowBack";
+import MenuBookOutlined from "@mui/icons-material/MenuBookOutlined";
 import { Link, useParams } from "react-router";
 import { fetchPublication } from "../../api/researchApi.ts";
 import type { Publication } from "../../api/researchApi.ts";

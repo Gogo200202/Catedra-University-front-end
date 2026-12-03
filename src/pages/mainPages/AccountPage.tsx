@@ -1,13 +1,16 @@
 import { useState } from "react";
-import { Alert, Box, Container, TextField } from "@mui/material";
+import Alert from "@mui/material/Alert";
+import Box from "@mui/material/Box";
+import Container from "@mui/material/Container";
+import TextField from "@mui/material/TextField";
 import { useForm } from "react-hook-form";
-import { PageHero } from "../../components/layout/PageHero.tsx";
-import { AdminFormShell } from "../components/AdminFormShell.tsx";
+import { PageHero } from "../../features/layout/components/PageHero.tsx";
+import { AdminFormShell } from "../../features/admin/components/AdminFormShell.tsx";
 import { useLanguage } from "../../i18n/useLanguage.ts";
 import { useUser } from "../../context/useUser.ts";
 import { DEFAULT_PHOTO_URL } from "../../context/UserContext.ts";
 import { updateCurrentUser } from "../../api/authApi.ts";
-import { ProfessorFormPage } from "../admin/ProfessorFormPage.tsx";
+import { ProfessorFormPage } from "../../features/admin/components/ProfessorFormPage.tsx";
 
 interface AccountFormValues {
   name: string;
@@ -94,7 +97,7 @@ export function AccountPage() {
       })}
     >
       {saved && (
-        <Alert severity="success" onClose={() => setSaved(false)}>
+        <Alert severity="success" role="status" onClose={() => setSaved(false)}>
           {t("account.saved")}
         </Alert>
       )}
@@ -107,6 +110,7 @@ export function AccountPage() {
         label={t("auth.fullName")}
         fullWidth
         required
+        autoComplete="name"
         {...register("name", { required: true })}
       />
       {user.email ? (
@@ -115,12 +119,20 @@ export function AccountPage() {
           type="email"
           fullWidth
           required
+          autoComplete="email"
+          slotProps={{ htmlInput: { spellCheck: false } }}
           {...register("email", { required: true })}
         />
       ) : (
         <TextField label={t("auth.facultyNumber")} value={user.facultyNumber ?? ""} fullWidth disabled />
       )}
-      <TextField label={t("account.photoUrl")} fullWidth {...register("photoUrl")} />
+      <TextField
+        label={t("account.photoUrl")}
+        fullWidth
+        autoComplete="off"
+        slotProps={{ htmlInput: { spellCheck: false } }}
+        {...register("photoUrl")}
+      />
       <TextField
         label={t("account.newPassword")}
         type="password"

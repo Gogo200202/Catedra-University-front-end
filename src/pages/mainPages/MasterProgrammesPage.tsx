@@ -1,4 +1,4 @@
-import { ProgrammesLevelPage } from "../components/ProgrammesLevelPage.tsx";
+import { ProgrammesLevelPage } from "../../features/education/components/ProgrammesLevelPage.tsx";
 
 export function MasterProgrammesPage() {
   return (

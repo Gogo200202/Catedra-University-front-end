@@ -1,7 +1,15 @@
-import { Box, Chip, Container, Grid, List, ListItem, Paper, Stack, Typography } from "@mui/material";
-import { Verified } from "@mui/icons-material";
-import { PageHero } from "../../components/layout/PageHero.tsx";
-import { HeadOfDeptCard } from "../../components/shared/HeadOfDeptCard.tsx";
+import Box from "@mui/material/Box";
+import Chip from "@mui/material/Chip";
+import Container from "@mui/material/Container";
+import Grid from "@mui/material/Grid";
+import List from "@mui/material/List";
+import ListItem from "@mui/material/ListItem";
+import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
+import Verified from "@mui/icons-material/Verified";
+import { PageHero } from "../../features/layout/components/PageHero.tsx";
+import { HeadOfDeptCard } from "../../features/department/components/HeadOfDeptCard.tsx";
 import { accreditationItems, historyMilestones } from "../../data/department.ts";
 import { useLanguage } from "../../i18n/useLanguage.ts";
 

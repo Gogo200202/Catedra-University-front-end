@@ -1,28 +1,24 @@
 import { useMemo, useState } from "react";
-import {
-  Accordion,
-  AccordionDetails,
-  AccordionSummary,
-  Box,
-  Button,
-  Chip,
-  Container,
-  Paper,
-  Stack,
-  Typography,
-} from "@mui/material";
+import Accordion from "@mui/material/Accordion";
+import AccordionDetails from "@mui/material/AccordionDetails";
+import AccordionSummary from "@mui/material/AccordionSummary";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Chip from "@mui/material/Chip";
+import Container from "@mui/material/Container";
+import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
 import { DataGrid, useGridApiRef } from "@mui/x-data-grid";
 import type { GridColDef } from "@mui/x-data-grid";
-import {
-  Computer,
-  Download,
-  Engineering,
-  ExpandMore,
-  Lan,
-  PictureAsPdf,
-  Security,
-} from "@mui/icons-material";
-import { PageHero } from "../../components/layout/PageHero.tsx";
+import Computer from "@mui/icons-material/Computer";
+import Download from "@mui/icons-material/Download";
+import Engineering from "@mui/icons-material/Engineering";
+import ExpandMore from "@mui/icons-material/ExpandMore";
+import Lan from "@mui/icons-material/Lan";
+import PictureAsPdf from "@mui/icons-material/PictureAsPdf";
+import Security from "@mui/icons-material/Security";
+import { PageHero } from "../../features/layout/components/PageHero.tsx";
 import { scheduleProgrammes, weekDays } from "../../data/schedules.ts";
 import type {
   LessonType,

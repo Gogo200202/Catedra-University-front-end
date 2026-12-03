@@ -1,4 +1,4 @@
-import { SystemServicePage } from "../components/SystemServicePage.tsx";
+import { SystemServicePage } from "../../features/systems/components/SystemServicePage.tsx";
 
 export function UmisPage() {
   return (

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { UserContext } from "./UserContext.ts";
 import type { User } from "./UserContext.ts";
@@ -47,9 +47,10 @@ function toUser(res: AuthResponse): User {
 
 export function UserProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(loadStoredUser);
+  const initialJwt = useRef(user?.jwt);
 
   useEffect(() => {
-    const jwt = user?.jwt;
+    const jwt = initialJwt.current;
     if (!jwt || jwt === "local-admin") return;
     let cancelled = false;
     fetchCurrentUser(jwt)
@@ -62,7 +63,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     try {
@@ -120,7 +121,10 @@ export function UserProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const value = useMemo(() => ({ user, login, updateUser, logout }), [user, login, updateUser, logout]);
+  const value = useMemo(
+    () => ({ state: { user }, actions: { login, updateUser, logout }, meta: {} }),
+    [user, login, updateUser, logout],
+  );
 
   return <UserContext.Provider value={value}>{children}</UserContext.Provider>;
 }

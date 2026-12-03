@@ -1,19 +1,20 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import {
-  Alert,
-  Box,
-  Button,
-  Container,
-  Grid,
-  Paper,
-  Stack,
-  TextField,
-  Typography,
-} from "@mui/material";
-import { Email, Phone, Place, Schedule } from "@mui/icons-material";
-import { Map as MapIcon } from "@mui/icons-material";
-import { PageHero } from "../../components/layout/PageHero.tsx";
+import Alert from "@mui/material/Alert";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Container from "@mui/material/Container";
+import Grid from "@mui/material/Grid";
+import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
+import TextField from "@mui/material/TextField";
+import Typography from "@mui/material/Typography";
+import Email from "@mui/icons-material/Email";
+import MapIcon from "@mui/icons-material/Map";
+import Phone from "@mui/icons-material/Phone";
+import Place from "@mui/icons-material/Place";
+import Schedule from "@mui/icons-material/Schedule";
+import { PageHero } from "../../features/layout/components/PageHero.tsx";
 import { useLanguage } from "../../i18n/useLanguage.ts";
 
 export function ContactsPage() {
@@ -98,17 +99,19 @@ export function ContactsPage() {
                 {t("contacts.formTitle")}
               </Typography>
               {sent && (
-                <Alert severity="success" sx={{ mb: 2 }} onClose={() => setSent(false)}>
+                <Alert severity="success" role="status" sx={{ mb: 2 }} onClose={() => setSent(false)}>
                   {t("contacts.formSuccess")}
                 </Alert>
               )}
               <Box component="form" onSubmit={handleSubmit} noValidate>
                 <Stack spacing={2.5}>
-                  <TextField required name="name" label={t("contacts.formName")} fullWidth size="small" />
+                  <TextField required name="name" autoComplete="name" label={t("contacts.formName")} fullWidth size="small" />
                   <TextField
                     required
                     type="email"
                     name="email"
+                    autoComplete="email"
+                    slotProps={{ htmlInput: { spellCheck: false } }}
                     label={t("contacts.formEmail")}
                     fullWidth
                     size="small"
@@ -118,6 +121,7 @@ export function ContactsPage() {
                     multiline
                     rows={5}
                     name="message"
+                    autoComplete="off"
                     label={t("contacts.formMessage")}
                     fullWidth
                     size="small"

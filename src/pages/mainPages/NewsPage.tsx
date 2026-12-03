@@ -1,15 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
-import {
-  Box,
-  Chip,
-  CircularProgress,
-  Container,
-  Pagination,
-  Paper,
-  Stack,
-  Typography,
-} from "@mui/material";
-import { PageHero } from "../../components/layout/PageHero.tsx";
+import Box from "@mui/material/Box";
+import Chip from "@mui/material/Chip";
+import CircularProgress from "@mui/material/CircularProgress";
+import Container from "@mui/material/Container";
+import Pagination from "@mui/material/Pagination";
+import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
+import { PageHero } from "../../features/layout/components/PageHero.tsx";
 import { Link } from "react-router";
 import { fetchNewsIssues } from "../../api/newsApi.ts";
 import type { NewsIssue } from "../../api/newsApi.ts";

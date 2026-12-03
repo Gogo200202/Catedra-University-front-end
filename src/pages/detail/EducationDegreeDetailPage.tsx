@@ -1,26 +1,27 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  Accordion,
-  AccordionDetails,
-  AccordionSummary,
-  Box,
-  Button,
-  Chip,
-  CircularProgress,
-  Container,
-  Divider,
-  Paper,
-  Stack,
-  Typography,
-} from "@mui/material";
+import Accordion from "@mui/material/Accordion";
+import AccordionDetails from "@mui/material/AccordionDetails";
+import AccordionSummary from "@mui/material/AccordionSummary";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Chip from "@mui/material/Chip";
+import CircularProgress from "@mui/material/CircularProgress";
+import Container from "@mui/material/Container";
+import Divider from "@mui/material/Divider";
+import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
 import { DataGrid, useGridApiRef } from "@mui/x-data-grid";
 import type { GridColDef } from "@mui/x-data-grid";
-import { ArrowBack, Download, ExpandMore, PictureAsPdf } from "@mui/icons-material";
+import ArrowBack from "@mui/icons-material/ArrowBack";
+import Download from "@mui/icons-material/Download";
+import ExpandMore from "@mui/icons-material/ExpandMore";
+import PictureAsPdf from "@mui/icons-material/PictureAsPdf";
 import { Link, useParams } from "react-router";
 import { fetchEducation, getEducationClassName, getEducationStudyName, getStudySemesters } from "../../api/educationApi.ts";
 import type { EducationClass, EducationDocument, EducationStudy } from "../../api/educationApi.ts";
 import { exportTablePdf } from "../../utils/exportTablePdf.ts";
-import { PageHero } from "../../components/layout/PageHero.tsx";
+import { PageHero } from "../../features/layout/components/PageHero.tsx";
 import { useLanguage } from "../../i18n/useLanguage.ts";
 
 const levelConfig = {
@@ -172,7 +173,7 @@ export function EducationDegreeDetailPage() {
   }
 
   const localizedDegreeName = getEducationStudyName(study, degreeName ?? "", lang);
-  const semesters = Object.entries(getStudySemesters(study)).sort(([left], [right]) => semesterOrder(left) - semesterOrder(right));
+  const semesters = Object.entries(getStudySemesters(study)).toSorted(([left], [right]) => semesterOrder(left) - semesterOrder(right));
   const courseCount = semesters.reduce((total, [, semester]) => total + (semester.classes?.length ?? 0), 0);
 
   return (
@@ -182,7 +183,7 @@ export function EducationDegreeDetailPage() {
         <Paper elevation={1} sx={{ p: { xs: 2.5, md: 4 } }}>
           <Stack spacing={2.5}>
             <Box>
-              <Typography variant="h4" component="h1" sx={{ color: "primary.main", fontWeight: 700 }}>
+              <Typography variant="h4" component="h2" sx={{ color: "primary.main", fontWeight: 700 }}>
                 {localizedDegreeName}
               </Typography>
               <Stack direction="row" spacing={1} sx={{ mt: 1, flexWrap: "wrap", rowGap: 1 }}>

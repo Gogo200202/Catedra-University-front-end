@@ -1,6 +1,7 @@
 import { Controller, useForm } from "react-hook-form";
-import { MenuItem, TextField } from "@mui/material";
-import { AdminFormShell } from "../components/AdminFormShell.tsx";
+import MenuItem from "@mui/material/MenuItem";
+import TextField from "@mui/material/TextField";
+import { AdminFormShell } from "../../features/admin/components/AdminFormShell.tsx";
 import { scheduleProgrammes } from "../../data/schedules.ts";
 import type { Season } from "../../data/schedules.ts";
 import type { TranslationKey } from "../../i18n/translations.ts";
@@ -83,6 +84,7 @@ export function CreateSchedulePage() {
         label={t("admin.field.academicYear")}
         fullWidth
         required
+        autoComplete="off"
         {...register("academicYear", { required: true })}
       />
     </AdminFormShell>

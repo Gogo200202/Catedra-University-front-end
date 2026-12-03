@@ -8,7 +8,7 @@ export function AppLanguageProvider({ children }: { children: ReactNode }) {
   const t = (key: keyof (typeof dictionaries)["en"]) => dictionaries[lang][key];
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, t }}>
+    <LanguageContext.Provider value={{ state: { lang }, actions: { setLang, t }, meta: {} }}>
       {children}
     </LanguageContext.Provider>
   );

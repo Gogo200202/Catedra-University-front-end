@@ -1,18 +1,16 @@
 import { useEffect, useState } from "react";
-import {
-  Box,
-  Chip,
-  CircularProgress,
-  Container,
-  List,
-  ListItem,
-  Pagination,
-  Paper,
-  Stack,
-  TextField,
-  Typography,
-} from "@mui/material";
-import { PageHero } from "../../components/layout/PageHero.tsx";
+import Box from "@mui/material/Box";
+import Chip from "@mui/material/Chip";
+import CircularProgress from "@mui/material/CircularProgress";
+import Container from "@mui/material/Container";
+import List from "@mui/material/List";
+import ListItem from "@mui/material/ListItem";
+import Pagination from "@mui/material/Pagination";
+import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
+import TextField from "@mui/material/TextField";
+import Typography from "@mui/material/Typography";
+import { PageHero } from "../../features/layout/components/PageHero.tsx";
 import { Link } from "react-router";
 import { fetchPublications } from "../../api/researchApi.ts";
 import type { Publication } from "../../api/researchApi.ts";
@@ -47,10 +45,10 @@ export function PublicationsPage() {
         setPublications(response.data);
         setTotalPages(response.pagination.pages);
         if (yearFilter === "all" && response.years) {
-          setYears([...new Set(response.years)].sort((a, b) => b - a));
+          setYears([...new Set(response.years)].toSorted((a, b) => b - a));
         } else if (yearFilter === "all") {
           setYears((currentYears) =>
-            [...new Set([...currentYears, ...response.data.map((publication) => publication.year)])].sort(
+            [...new Set([...currentYears, ...response.data.map((publication) => publication.year)])].toSorted(
               (a, b) => b - a,
             ),
           );
@@ -85,8 +83,10 @@ export function PublicationsPage() {
       <Container sx={{ py: 5, maxWidth: 980 }}>
         <TextField
           fullWidth
+          name="search"
           value={search}
           label={t("research.searchPublications")}
+          slotProps={{ htmlInput: { "aria-label": t("research.searchPublications"), autoComplete: "off" } }}
           onChange={(event) => handleSearch(event.target.value)}
           sx={{ mb: 3 }}
         />

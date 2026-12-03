@@ -1,7 +1,9 @@
 import { useState } from "react";
-import { Alert, Container, TextField } from "@mui/material";
+import Alert from "@mui/material/Alert";
+import Container from "@mui/material/Container";
+import TextField from "@mui/material/TextField";
 import { useForm } from "react-hook-form";
-import { AdminFormShell } from "../components/AdminFormShell.tsx";
+import { AdminFormShell } from "../../features/admin/components/AdminFormShell.tsx";
 import { createAccount } from "../../api/authApi.ts";
 import { useUser } from "../../context/useUser.ts";
 import { useLanguage } from "../../i18n/useLanguage.ts";
@@ -53,7 +55,7 @@ export function CreateStudentAccountPage({ embedded = false }: { embedded?: bool
         }
       })}
     >
-      {success && <Alert severity="success" onClose={() => setSuccess(false)}>{t("admin.studentCreated")}</Alert>}
+      {success && <Alert severity="success" role="status" onClose={() => setSuccess(false)}>{t("admin.studentCreated")}</Alert>}
       {error && <Alert severity="error" onClose={() => setError(null)}>{error}</Alert>}
       <TextField
         label={t("auth.fullName")}
@@ -66,6 +68,8 @@ export function CreateStudentAccountPage({ embedded = false }: { embedded?: bool
         label={t("auth.facultyNumber")}
         fullWidth
         required
+        autoComplete="off"
+        slotProps={{ htmlInput: { spellCheck: false } }}
         {...register("facultyNumber", { required: true })}
       />
       <TextField
