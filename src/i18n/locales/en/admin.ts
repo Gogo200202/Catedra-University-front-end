@@ -6,7 +6,7 @@ export const admin = {
   "admin.createStudent": "Create Student Account",
   "admin.studentSubtitle": "Create a student login using the student’s name and faculty number",
   "admin.studentCreated": "Student account created successfully.",
-  "admin.studentCreateError": "Could not create the student account. Check the faculty number and try again.",
+  "admin.studentCreateError": "Could not create the student account. Please try again.",
   "admin.teacherAccountTitle": "Professor login account",
   "admin.createEvent": "Create New Event",
   "admin.createSchedule": "Create Schedule",

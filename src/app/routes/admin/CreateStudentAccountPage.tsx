@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { isAxiosError } from "axios";
 import Alert from "@mui/material/Alert";
 import Container from "@mui/material/Container";
 import TextField from "@mui/material/TextField";
@@ -50,8 +51,11 @@ export function CreateStudentAccountPage({ embedded = false }: { embedded?: bool
           });
           reset();
           setSuccess(true);
-        } catch {
-          setError(t("admin.studentCreateError"));
+        } catch (err) {
+          const apiMessage = isAxiosError(err)
+            ? (err.response?.data as { error?: string } | undefined)?.error
+            : undefined;
+          setError(apiMessage || t("admin.studentCreateError"));
         }
       })}
     >
@@ -62,6 +66,7 @@ export function CreateStudentAccountPage({ embedded = false }: { embedded?: bool
         fullWidth
         required
         autoComplete="name"
+        error={Boolean(formErrors.name)}
         {...register("name", { required: true })}
       />
       <TextField
@@ -69,6 +74,7 @@ export function CreateStudentAccountPage({ embedded = false }: { embedded?: bool
         fullWidth
         required
         autoComplete="off"
+        error={Boolean(formErrors.facultyNumber)}
         slotProps={{ htmlInput: { spellCheck: false } }}
         {...register("facultyNumber", { required: true })}
       />

@@ -28,7 +28,7 @@ export function AuthDialog({ open, onClose }: AuthDialogProps) {
   const { login } = useUser();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const { register, handleSubmit, getValues, reset, watch } = useForm<LoginValues>({
+  const { register, handleSubmit, reset, watch, formState: { errors: formErrors } } = useForm<LoginValues>({
     defaultValues: { role: "student", identifier: "", password: "" },
   });
   const selectedRole = watch("role");
@@ -54,12 +54,6 @@ export function AuthDialog({ open, onClose }: AuthDialogProps) {
   };
 
   const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
-    if (selectedRole === "admin") {
-      // Temporary admin access for the local frontend while admin auth is being implemented.
-      event.preventDefault();
-      void submitLogin(getValues());
-      return;
-    }
     void handleSubmit(submitLogin)(event);
   };
 
@@ -83,18 +77,20 @@ export function AuthDialog({ open, onClose }: AuthDialogProps) {
             type={selectedRole === "teacher" ? "email" : "text"}
             label={identifierLabel}
             fullWidth
-            required={selectedRole !== "admin"}
+            required
+            error={Boolean(formErrors.identifier)}
             autoComplete="username"
             slotProps={{ htmlInput: { spellCheck: false } }}
-            {...register("identifier", selectedRole === "admin" ? {} : { required: true })}
+            {...register("identifier", { required: true })}
           />
           <TextField
             type="password"
             label={t("auth.password")}
             fullWidth
-            required={selectedRole !== "admin"}
+            required
+            error={Boolean(formErrors.password)}
             autoComplete="current-password"
-            {...register("password", selectedRole === "admin" ? {} : { required: true })}
+            {...register("password", { required: true })}
           />
           <Button type="submit" variant="contained" color="primary" size="large" disabled={loading}>
             {t("auth.login")}

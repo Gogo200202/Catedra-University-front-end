@@ -6,7 +6,7 @@ export const admin = {
   "admin.createStudent": "Създай студентски профил",
   "admin.studentSubtitle": "Създай студентски достъп чрез име и факултетен номер",
   "admin.studentCreated": "Студентският профил е създаден успешно.",
-  "admin.studentCreateError": "Студентският профил не можа да бъде създаден. Проверете факултетния номер и опитайте отново.",
+  "admin.studentCreateError": "Студентският профил не можа да бъде създаден. Моля, опитайте отново.",
   "admin.teacherAccountTitle": "Профил за вход на преподавателя",
   "admin.createEvent": "Създай ново събитие",
   "admin.createSchedule": "Създай програма-разписание",
