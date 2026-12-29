@@ -122,6 +122,11 @@ const AccountPage = lazy(() =>
     default: m.AccountPage,
   })),
 );
+const EditAccountPage = lazy(() =>
+  import("./routes/mainPages/EditAccountPage.tsx").then((m) => ({
+    default: m.EditAccountPage,
+  })),
+);
 export const router = createBrowserRouter([
   {
     Component: RootLayout,
@@ -174,6 +179,7 @@ export const router = createBrowserRouter([
         ],
       },
       { path: "/account", Component: AccountPage },
+      { path: "/account/edit", Component: EditAccountPage },
       { path: "*", Component: NotFoundPage },
     ],
   },

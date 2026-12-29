@@ -6,9 +6,13 @@ export interface AuthResponse {
   name: string;
   email: string | null;
   facultyNumber?: string | null;
+  degree?: string | null;
+  major?: string | null;
   professorId?: string | null;
   photoUrl: string | null;
   role: UserRole;
+  createdAt?: string | null;
+  updatedAt?: string | null;
   jwt: string;
 }
 
@@ -18,6 +22,8 @@ export interface CreateAccountPayload {
   role: Extract<UserRole, "student" | "teacher">;
   email?: string;
   facultyNumber?: string;
+  degree?: string;
+  major?: string;
   professorId?: string;
 }
 
@@ -26,6 +32,8 @@ export interface CreatedAccount {
   name: string;
   email: string | null;
   facultyNumber: string | null;
+  degree?: string | null;
+  major?: string | null;
   professorId: string | null;
   photoUrl: string | null;
   role: UserRole;

@@ -7,7 +7,7 @@ import { loginProfessor, loginUser, fetchCurrentUser } from "../api/authApi.ts";
 import type { AuthResponse } from "../api/authApi.ts";
 
 const FIELD_PREFIX = "cst.user.";
-const USER_FIELDS = ["id", "name", "email", "facultyNumber", "professorId", "photoUrl", "role", "jwt"] as const;
+const USER_FIELDS = ["id", "name", "email", "facultyNumber", "degree", "major", "professorId", "photoUrl", "role", "jwt"] as const;
 
 function loadStoredUser(): User | null {
   try {
@@ -22,6 +22,8 @@ function loadStoredUser(): User | null {
       name: localStorage.getItem(`${FIELD_PREFIX}name`) ?? email?.split("@")[0] ?? facultyNumber ?? id,
       email,
       facultyNumber,
+      degree: localStorage.getItem(`${FIELD_PREFIX}degree`),
+      major: localStorage.getItem(`${FIELD_PREFIX}major`),
       professorId: localStorage.getItem(`${FIELD_PREFIX}professorId`),
       photoUrl: localStorage.getItem(`${FIELD_PREFIX}photoUrl`) ?? DEFAULT_PHOTO_URL,
       role: rawRole === "admin" || rawRole === "teacher" || rawRole === "student" ? rawRole : "student",
@@ -38,6 +40,8 @@ function toUser(res: AuthResponse): User {
     name: res.name,
     email: res.email,
     facultyNumber: res.facultyNumber ?? null,
+    degree: res.degree ?? null,
+    major: res.major ?? null,
     professorId: res.professorId ?? null,
     photoUrl: res.photoUrl ?? DEFAULT_PHOTO_URL,
     role: res.role,
@@ -72,7 +76,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
         localStorage.setItem(`${FIELD_PREFIX}name`, user.name);
         localStorage.setItem(`${FIELD_PREFIX}role`, user.role);
         localStorage.setItem(`${FIELD_PREFIX}jwt`, user.jwt);
-        for (const field of ["email", "facultyNumber", "professorId", "photoUrl"] as const) {
+        for (const field of ["email", "facultyNumber", "degree", "major", "professorId", "photoUrl"] as const) {
           const value = field === "photoUrl" && user.photoUrl === DEFAULT_PHOTO_URL ? null : user[field];
           if (value) localStorage.setItem(`${FIELD_PREFIX}${field}`, value);
           else localStorage.removeItem(`${FIELD_PREFIX}${field}`);

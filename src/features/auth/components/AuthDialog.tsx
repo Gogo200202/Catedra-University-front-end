@@ -8,6 +8,7 @@ import MenuItem from "@mui/material/MenuItem";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router";
 import { useLanguage } from "../../../i18n/useLanguage.ts";
 import { useUser } from "../../../context/useUser.ts";
 import type { UserRole } from "../../../context/UserContext.ts";
@@ -26,6 +27,7 @@ interface AuthDialogProps {
 export function AuthDialog({ open, onClose }: AuthDialogProps) {
   const { t } = useLanguage();
   const { login } = useUser();
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { register, handleSubmit, reset, watch, formState: { errors: formErrors } } = useForm<LoginValues>({
@@ -46,6 +48,9 @@ export function AuthDialog({ open, onClose }: AuthDialogProps) {
     try {
       await login(values.identifier.trim(), values.password, values.role);
       handleClose();
+      if (values.role === "student") {
+        navigate("/account");
+      }
     } catch {
       setError(t("auth.loginError"));
     } finally {
@@ -58,7 +63,7 @@ export function AuthDialog({ open, onClose }: AuthDialogProps) {
   };
 
   const identifierLabel = selectedRole === "student"
-    ? t("auth.facultyNumber")
+    ? t("auth.identifier")
     : selectedRole === "teacher"
       ? t("auth.email")
       : t("auth.adminUsername");

@@ -9,6 +9,8 @@ export interface User {
   name: string;
   email: string | null;
   facultyNumber?: string | null;
+  degree?: string | null;
+  major?: string | null;
   professorId?: string | null;
   photoUrl: string | null;
   role: UserRole;
