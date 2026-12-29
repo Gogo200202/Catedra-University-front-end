@@ -1,6 +1,4 @@
-import axios from "axios";
-
-const api = axios.create({ baseURL: "/api" });
+import { cachedGet } from "./client.ts";
 
 export interface LocalizedEducationClass {
   en: string;
@@ -59,6 +57,5 @@ export function getEducationClassName(course: EducationClass, lang: "bg" | "en")
 }
 
 export async function fetchEducation(): Promise<EducationDocument> {
-  const { data } = await api.get<EducationDocument>("/education");
-  return data;
+  return cachedGet<EducationDocument>("/education");
 }

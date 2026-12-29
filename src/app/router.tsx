@@ -1,128 +1,131 @@
 import { lazy } from "react";
 import { createBrowserRouter } from "react-router";
 import { RootLayout } from "../features/layout/components/RootLayout.tsx";
+import { RequireAdmin } from "../features/auth/components/RequireAdmin.tsx";
+import { RouteError } from "./RouteError.tsx";
 
 const HomePage = lazy(() =>
-  import("../pages/mainPages/HomePage.tsx").then((m) => ({ default: m.HomePage })),
+  import("./routes/mainPages/HomePage.tsx").then((m) => ({ default: m.HomePage })),
 );
 const AboutPage = lazy(() =>
-  import("../pages/mainPages/AboutPage.tsx").then((m) => ({ default: m.AboutPage })),
+  import("./routes/mainPages/AboutPage.tsx").then((m) => ({ default: m.AboutPage })),
 );
 const TeachersPage = lazy(() =>
-  import("../pages/mainPages/TeachersPage.tsx").then((m) => ({ default: m.TeachersPage })),
+  import("./routes/mainPages/TeachersPage.tsx").then((m) => ({ default: m.TeachersPage })),
 );
 const TeacherDetailPage = lazy(() =>
-  import("../pages/detail/TeacherDetailPage.tsx").then((m) => ({
+  import("./routes/detail/TeacherDetailPage.tsx").then((m) => ({
     default: m.TeacherDetailPage,
   })),
 );
 const EducationPage = lazy(() =>
-  import("../pages/mainPages/EducationPage.tsx").then((m) => ({
+  import("./routes/mainPages/EducationPage.tsx").then((m) => ({
     default: m.EducationPage,
   })),
 );
 const EducationDegreeDetailPage = lazy(() =>
-  import("../pages/detail/EducationDegreeDetailPage.tsx").then((m) => ({
+  import("./routes/detail/EducationDegreeDetailPage.tsx").then((m) => ({
     default: m.EducationDegreeDetailPage,
   })),
 );
 const CurriculaPage = lazy(() =>
-  import("../pages/mainPages/CurriculaPage.tsx").then((m) => ({ default: m.CurriculaPage })),
+  import("./routes/mainPages/CurriculaPage.tsx").then((m) => ({ default: m.CurriculaPage })),
 );
 const SchedulesPage = lazy(() =>
-  import("../pages/mainPages/SchedulesPage.tsx").then((m) => ({ default: m.SchedulesPage })),
+  import("./routes/mainPages/SchedulesPage.tsx").then((m) => ({ default: m.SchedulesPage })),
 );
 const ProjectsPage = lazy(() =>
-  import("../pages/mainPages/ProjectsPage.tsx").then((m) => ({ default: m.ProjectsPage })),
+  import("./routes/mainPages/ProjectsPage.tsx").then((m) => ({ default: m.ProjectsPage })),
 );
 const ProjectDetailPage = lazy(() =>
-  import("../pages/detail/ProjectDetailPage.tsx").then((m) => ({
+  import("./routes/detail/ProjectDetailPage.tsx").then((m) => ({
     default: m.ProjectDetailPage,
   })),
 );
 const PublicationsPage = lazy(() =>
-  import("../pages/mainPages/PublicationsPage.tsx").then((m) => ({
+  import("./routes/mainPages/PublicationsPage.tsx").then((m) => ({
     default: m.PublicationsPage,
   })),
 );
 const PublicationDetailPage = lazy(() =>
-  import("../pages/detail/PublicationDetailPage.tsx").then((m) => ({
+  import("./routes/detail/PublicationDetailPage.tsx").then((m) => ({
     default: m.PublicationDetailPage,
   })),
 );
 const NewsPage = lazy(() =>
-  import("../pages/mainPages/NewsPage.tsx").then((m) => ({ default: m.NewsPage })),
+  import("./routes/mainPages/NewsPage.tsx").then((m) => ({ default: m.NewsPage })),
 );
 const NewsDetailPage = lazy(() =>
-  import("../pages/detail/NewsDetailPage.tsx").then((m) => ({
+  import("./routes/detail/NewsDetailPage.tsx").then((m) => ({
     default: m.NewsDetailPage,
   })),
 );
 const ContactsPage = lazy(() =>
-  import("../pages/mainPages/ContactsPage.tsx").then((m) => ({ default: m.ContactsPage })),
+  import("./routes/mainPages/ContactsPage.tsx").then((m) => ({ default: m.ContactsPage })),
 );
 const NotFoundPage = lazy(() =>
-  import("../pages/mainPages/NotFoundPage.tsx").then((m) => ({ default: m.NotFoundPage })),
+  import("./routes/mainPages/NotFoundPage.tsx").then((m) => ({ default: m.NotFoundPage })),
 );
 const UmisPage = lazy(() =>
-  import("../pages/mainPages/UmisPage.tsx").then((m) => ({ default: m.UmisPage })),
+  import("./routes/mainPages/UmisPage.tsx").then((m) => ({ default: m.UmisPage })),
 );
 const EPublishingPage = lazy(() =>
-  import("../pages/mainPages/EPublishingPage.tsx").then((m) => ({
+  import("./routes/mainPages/EPublishingPage.tsx").then((m) => ({
     default: m.EPublishingPage,
   })),
 );
 const JournalPage = lazy(() =>
-  import("../pages/mainPages/JournalPage.tsx").then((m) => ({ default: m.JournalPage })),
+  import("./routes/mainPages/JournalPage.tsx").then((m) => ({ default: m.JournalPage })),
 );
 const CareerCentrePage = lazy(() =>
-  import("../pages/mainPages/CareerCentrePage.tsx").then((m) => ({
+  import("./routes/mainPages/CareerCentrePage.tsx").then((m) => ({
     default: m.CareerCentrePage,
   })),
 );
 const AdminPanelPage = lazy(() =>
-  import("../pages/admin/AdminPanelPage.tsx").then((m) => ({
+  import("./routes/admin/AdminPanelPage.tsx").then((m) => ({
     default: m.AdminPanelPage,
   })),
 );
 const CreateTeacherPage = lazy(() =>
-  import("../pages/admin/CreateTeacherPage.tsx").then((m) => ({
+  import("./routes/admin/CreateTeacherPage.tsx").then((m) => ({
     default: m.CreateTeacherPage,
   })),
 );
 const CreateStudentAccountPage = lazy(() =>
-  import("../pages/admin/CreateStudentAccountPage.tsx").then((m) => ({
+  import("./routes/admin/CreateStudentAccountPage.tsx").then((m) => ({
     default: m.CreateStudentAccountPage,
   })),
 );
 const EditTeacherPage = lazy(() =>
-  import("../pages/admin/EditTeacherPage.tsx").then((m) => ({
+  import("./routes/admin/EditTeacherPage.tsx").then((m) => ({
     default: m.EditTeacherPage,
   })),
 );
 const CreateEventPage = lazy(() =>
-  import("../pages/admin/CreateEventPage.tsx").then((m) => ({
+  import("./routes/admin/CreateEventPage.tsx").then((m) => ({
     default: m.CreateEventPage,
   })),
 );
 const EditEventPage = lazy(() =>
-  import("../pages/admin/EditEventPage.tsx").then((m) => ({
+  import("./routes/admin/EditEventPage.tsx").then((m) => ({
     default: m.EditEventPage,
   })),
 );
 const CreateSchedulePage = lazy(() =>
-  import("../pages/admin/CreateSchedulePage.tsx").then((m) => ({
+  import("./routes/admin/CreateSchedulePage.tsx").then((m) => ({
     default: m.CreateSchedulePage,
   })),
 );
 const AccountPage = lazy(() =>
-  import("../pages/mainPages/AccountPage.tsx").then((m) => ({
+  import("./routes/mainPages/AccountPage.tsx").then((m) => ({
     default: m.AccountPage,
   })),
 );
 export const router = createBrowserRouter([
   {
     Component: RootLayout,
+    errorElement: <RouteError />,
     children: [
       { path: "/", Component: HomePage },
       { path: "/about", Component: AboutPage },
@@ -157,13 +160,19 @@ export const router = createBrowserRouter([
       { path: "/systems/e-publishing", Component: EPublishingPage },
       { path: "/systems/journal", Component: JournalPage },
       { path: "/systems/career", Component: CareerCentrePage },
-      { path: "/admin", Component: AdminPanelPage },
-      { path: "/admin/professor/create", Component: CreateTeacherPage },
-      { path: "/admin/teachers/edit/:id", Component: EditTeacherPage },
-      { path: "/admin/students/create", Component: CreateStudentAccountPage },
-      { path: "/admin/events/create", Component: CreateEventPage },
-      { path: "/admin/events/edit/:id", Component: EditEventPage },
-      { path: "/admin/schedules/create", Component: CreateSchedulePage },
+      {
+        path: "/admin",
+        Component: RequireAdmin,
+        children: [
+          { index: true, Component: AdminPanelPage },
+          { path: "professor/create", Component: CreateTeacherPage },
+          { path: "teachers/edit/:id", Component: EditTeacherPage },
+          { path: "students/create", Component: CreateStudentAccountPage },
+          { path: "events/create", Component: CreateEventPage },
+          { path: "events/edit/:id", Component: EditEventPage },
+          { path: "schedules/create", Component: CreateSchedulePage },
+        ],
+      },
       { path: "/account", Component: AccountPage },
       { path: "*", Component: NotFoundPage },
     ],

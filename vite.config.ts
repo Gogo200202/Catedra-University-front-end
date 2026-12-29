@@ -10,6 +10,26 @@ export default defineConfig({
   ],
   build: {
     chunkSizeWarningLimit: 600,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: "react",
+              test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/,
+            },
+            {
+              name: "mui",
+              test: /node_modules[\\/](@mui[\\/]material|@emotion)[\\/]/,
+            },
+            {
+              name: "mui-icons",
+              test: /node_modules[\\/]@mui[\\/]icons-material[\\/]/,
+            },
+          ],
+        },
+      },
+    },
   },
   server: {
     proxy: {

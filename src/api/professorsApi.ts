@@ -1,6 +1,4 @@
-import axios from "axios";
-
-const api = axios.create({ baseURL: "/api" });
+import { api, authConfig, cachedGet, clearApiCache } from "./client.ts";
 
 export interface BilingualText {
   bg?: string;
@@ -153,24 +151,19 @@ export interface FetchProfessorsParams {
   search?: string;
 }
 
-function withBearerToken(token: string) {
-  return { headers: { Authorization: `Bearer ${token}` } };
-}
-
 export async function fetchProfessors({ page = 1, limit = 10, search = "" }: FetchProfessorsParams = {}) {
-  const { data } = await api.get<PaginatedProfessors>("/professors", {
+  return cachedGet<PaginatedProfessors>("/professors", {
     params: { page, limit, search: search || undefined },
   });
-  return data;
 }
 
 export async function fetchProfessor(id: string): Promise<Professor> {
-  const { data } = await api.get<Professor>(`/professors/${id}`);
-  return data;
+  return cachedGet<Professor>(`/professors/${id}`);
 }
 
 export async function createProfessor(token: string, payload: CreateProfessorPayload): Promise<Professor> {
-  const { data } = await api.post<Professor>("/professors", payload, withBearerToken(token));
+  const { data } = await api.post<Professor>("/professors", payload, authConfig(token));
+  clearApiCache();
   return data;
 }
 
@@ -179,10 +172,12 @@ export async function updateProfessor(
   id: string,
   payload: Partial<ProfessorPayload>,
 ): Promise<Professor> {
-  const { data } = await api.put<Professor>(`/professors/${id}`, payload, withBearerToken(token));
+  const { data } = await api.put<Professor>(`/professors/${id}`, payload, authConfig(token));
+  clearApiCache();
   return data;
 }
 
 export async function deleteProfessor(token: string, id: string): Promise<void> {
-  await api.delete(`/professors/${id}`, withBearerToken(token));
+  await api.delete(`/professors/${id}`, authConfig(token));
+  clearApiCache();
 }

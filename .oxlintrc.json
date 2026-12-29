@@ -1,13 +1,21 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "perf": "warn"
+  },
   "plugins": ["react", "typescript", "oxc"],
   "rules": {
     "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+    "react/react-in-jsx-scope": "off",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }],
+    "eslint/no-underscore-dangle": ["warn", { "allow": ["_id"] }],
+    "react/no-array-index-key": "off"
   },
   "overrides": [
     {
-      "files": ["src/router.tsx", "src/pages/Redirects.tsx"],
+      "files": ["src/app/router.tsx"],
       "rules": {
         "react/only-export-components": "off"
       }

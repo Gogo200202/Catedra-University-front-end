@@ -1,9 +1,5 @@
-import axios from "axios";
 import type { UserRole } from "../context/UserContext.ts";
-
-const api = axios.create({
-  baseURL: "/api",
-});
+import { api, authConfig } from "./client.ts";
 
 export interface AuthResponse {
   id: string;
@@ -46,16 +42,12 @@ export async function loginProfessor(email: string, password: string): Promise<A
 }
 
 export async function createAccount(token: string, payload: CreateAccountPayload): Promise<CreatedAccount> {
-  const { data } = await api.post<CreatedAccount>("/auth/admin/accounts", payload, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  const { data } = await api.post<CreatedAccount>("/auth/admin/accounts", payload, authConfig(token));
   return data;
 }
 
 export async function fetchCurrentUser(token: string): Promise<AuthResponse> {
-  const { data } = await api.get<AuthResponse>("/auth/me", {
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  const { data } = await api.get<AuthResponse>("/auth/me", authConfig(token));
   return data;
 }
 
@@ -70,8 +62,6 @@ export async function updateCurrentUser(
   token: string,
   payload: UpdateMePayload,
 ): Promise<AuthResponse> {
-  const { data } = await api.put<AuthResponse>("/auth/me", payload, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  const { data } = await api.put<AuthResponse>("/auth/me", payload, authConfig(token));
   return data;
 }

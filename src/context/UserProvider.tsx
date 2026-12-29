@@ -51,7 +51,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const jwt = initialJwt.current;
-    if (!jwt || jwt === "local-admin") return;
+    if (!jwt) return;
     let cancelled = false;
     fetchCurrentUser(jwt)
       .then((res) => {
@@ -86,26 +86,11 @@ export function UserProvider({ children }: { children: ReactNode }) {
   }, [user]);
 
   const login = useCallback(async (identifier: string, password: string, role: User["role"]) => {
-    try {
-      const res = role === "teacher"
-        ? await loginProfessor(identifier, password)
-        : await loginUser(identifier, password, role);
-      if (res.role !== role) throw new Error("The selected account role does not match the authenticated account");
-      setUser(toUser(res));
-    } catch (error) {
-      if (role !== "admin" || identifier !== "admin" || password !== "admin") throw error;
-      // Temporary local admin session until the backend exposes role-aware admin login.
-      setUser({
-        id: "local-admin",
-        name: "admin",
-        email: null,
-        facultyNumber: null,
-        professorId: null,
-        photoUrl: DEFAULT_PHOTO_URL,
-        role: "admin",
-        jwt: "local-admin",
-      });
-    }
+    const res = role === "teacher"
+      ? await loginProfessor(identifier, password)
+      : await loginUser(identifier, password, role);
+    if (res.role !== role) throw new Error("The selected account role does not match the authenticated account");
+    setUser(toUser(res));
   }, []);
 
   const updateUser = useCallback((updates: Partial<User>) => {

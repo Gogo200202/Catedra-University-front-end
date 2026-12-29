@@ -27,10 +27,28 @@ export function RootLayout() {
   return (
     <UserProvider>
       <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
+        <Box
+          component="a"
+          href="#main-content"
+          sx={{
+            position: "absolute",
+            left: -9999,
+            top: 0,
+            zIndex: 2000,
+            px: 2,
+            py: 1,
+            bgcolor: "background.paper",
+            color: "primary.main",
+            fontWeight: 700,
+            "&:focus": { left: 8, top: 8 },
+          }}
+        >
+          Skip to main content
+        </Box>
         <TopBar />
         <Header />
         <NavBar />
-        <Box component="main" sx={{ flexGrow: 1 }}>
+        <Box component="main" id="main-content" sx={{ flexGrow: 1 }}>
           <Suspense fallback={<PageFallback />}>
             <Outlet />
           </Suspense>

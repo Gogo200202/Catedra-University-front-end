@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
 import { createAppTheme } from "../theme.ts";
@@ -18,9 +18,9 @@ function getInitialMode(): ThemeMode {
 export function AppThemeProvider({ children }: { children: ReactNode }) {
   const [mode, setMode] = useState<ThemeMode>(getInitialMode);
 
-  const toggleMode = () => {
+  const toggleMode = useCallback(() => {
     setMode((current) => (current === "light" ? "dark" : "light"));
-  };
+  }, []);
 
   useEffect(() => {
     try {
@@ -31,9 +31,13 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
   }, [mode]);
 
   const theme = useMemo(() => createAppTheme(mode), [mode]);
+  const contextValue = useMemo(
+    () => ({ state: { mode }, actions: { toggleMode }, meta: {} }),
+    [mode, toggleMode],
+  );
 
   return (
-    <ThemeContext.Provider value={{ state: { mode }, actions: { toggleMode }, meta: {} }}>
+    <ThemeContext.Provider value={contextValue}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
         {children}

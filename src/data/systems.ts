@@ -14,7 +14,7 @@ export interface SystemService {
 
 export const systemServices: Record<SystemId, SystemService> = {
   umis: {
-    url: "http://umis.tugab.bg/",
+    url: "https://umis.tugab.bg/",
     intro: {
       en: "The University Information System (UMIS) is the central electronic service of Technical University – Gabrovo. It maintains the academic records of every student — admission, enrolment, curricula, weekly schedules, exam sessions and diploma procedures.",
       bg: "Университетската информационна система (УИС) е централната електронна услуга на Техническия университет – Габрово. Тя поддържа академичното досие на всеки студент – кандидатстване, записване, учебни планове, седмични графици, изпитни сесии и дипломиране.",

@@ -1,8 +1,4 @@
-import axios from "axios";
-
-const api = axios.create({
-  baseURL: "/api",
-});
+import { api, authConfig, cachedGet, clearApiCache } from "./client.ts";
 
 export type ResearchLanguage = "bg" | "en";
 
@@ -72,22 +68,14 @@ export interface PublicationListParams extends ResearchListParams {
   year?: number;
 }
 
-function authConfig(token: string) {
-  return { headers: { Authorization: `Bearer ${token}` } };
-}
-
 export async function fetchResearchProjects(
   params: ResearchListParams = {},
 ): Promise<PaginatedResearchResponse<ResearchProject>> {
-  const { data } = await api.get<PaginatedResearchResponse<ResearchProject>>("/research/projects", {
-    params,
-  });
-  return data;
+  return cachedGet<PaginatedResearchResponse<ResearchProject>>("/research/projects", { params });
 }
 
 export async function fetchResearchProject(id: string): Promise<ResearchProject> {
-  const { data } = await api.get<ResearchProject>(`/research/projects/${id}`);
-  return data;
+  return cachedGet<ResearchProject>(`/research/projects/${id}`);
 }
 
 export async function createResearchProject(
@@ -95,6 +83,7 @@ export async function createResearchProject(
   payload: ResearchProjectPayload,
 ): Promise<ResearchProject> {
   const { data } = await api.post<ResearchProject>("/research/projects", payload, authConfig(token));
+  clearApiCache();
   return data;
 }
 
@@ -104,25 +93,23 @@ export async function updateResearchProject(
   payload: Partial<ResearchProjectPayload>,
 ): Promise<ResearchProject> {
   const { data } = await api.put<ResearchProject>(`/research/projects/${id}`, payload, authConfig(token));
+  clearApiCache();
   return data;
 }
 
 export async function deleteResearchProject(token: string, id: string): Promise<void> {
   await api.delete(`/research/projects/${id}`, authConfig(token));
+  clearApiCache();
 }
 
 export async function fetchPublications(
   params: PublicationListParams = {},
 ): Promise<PaginatedResearchResponse<Publication>> {
-  const { data } = await api.get<PaginatedResearchResponse<Publication>>("/research/publications", {
-    params,
-  });
-  return data;
+  return cachedGet<PaginatedResearchResponse<Publication>>("/research/publications", { params });
 }
 
 export async function fetchPublication(id: string): Promise<Publication> {
-  const { data } = await api.get<Publication>(`/research/publications/${id}`);
-  return data;
+  return cachedGet<Publication>(`/research/publications/${id}`);
 }
 
 export async function createPublication(
@@ -130,6 +117,7 @@ export async function createPublication(
   payload: PublicationPayload,
 ): Promise<Publication> {
   const { data } = await api.post<Publication>("/research/publications", payload, authConfig(token));
+  clearApiCache();
   return data;
 }
 
@@ -139,9 +127,11 @@ export async function updatePublication(
   payload: Partial<PublicationPayload>,
 ): Promise<Publication> {
   const { data } = await api.put<Publication>(`/research/publications/${id}`, payload, authConfig(token));
+  clearApiCache();
   return data;
 }
 
 export async function deletePublication(token: string, id: string): Promise<void> {
   await api.delete(`/research/publications/${id}`, authConfig(token));
+  clearApiCache();
 }
