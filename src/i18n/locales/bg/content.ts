@@ -40,8 +40,6 @@ export const content = {
   "pages.bachelorSubtitle": "Четиригодишно обучение след средно образование",
   "pages.masterSubtitle": "Надградена подготовка за специализация",
   "pages.doctoralSubtitle": "Докторантури по научните специалности на катедрата",
-  "pages.curriculaSubtitle": "Пълни учебни планове по семестри за всяка специалност",
-  "pages.schedulesSubtitle": "Седмични графици на учебните занятия",
   "pages.projectsSubtitle": "Текущи и приключили научноизследователски проекти на катедрата",
   "pages.publicationsSubtitle": "Избрани научни публикации на академичния състав",
   "pages.umisSubtitle": "Академично досие, графици и електронни услуги за студенти",

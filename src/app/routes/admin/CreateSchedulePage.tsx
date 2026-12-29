@@ -1,8 +1,10 @@
+import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import MenuItem from "@mui/material/MenuItem";
 import TextField from "@mui/material/TextField";
 import { AdminFormShell } from "../../../features/admin/components/AdminFormShell.tsx";
-import { scheduleProgrammes } from "../../../data/schedules.ts";
+import { fetchAllProgrammeSchedules } from "../../../api/scheduleApi.ts";
+import type { ProgrammeSchedule } from "../../../api/scheduleApi.ts";
 import type { Season } from "../../../data/schedules.ts";
 import type { TranslationKey } from "../../../i18n/translations.ts";
 import { useLanguage } from "../../../i18n/useLanguage.ts";
@@ -21,6 +23,7 @@ const seasons: { value: Season; labelKey: TranslationKey }[] = [
 
 export function CreateSchedulePage() {
   const { t, lang } = useLanguage();
+  const [programmes, setProgrammes] = useState<ProgrammeSchedule[]>([]);
   const { control, register, handleSubmit, reset } = useForm<ScheduleFormValues>({
     defaultValues: {
       programme: "",
@@ -29,6 +32,20 @@ export function CreateSchedulePage() {
       academicYear: "2025/2026",
     },
   });
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchAllProgrammeSchedules()
+      .then((data) => {
+        if (!cancelled) setProgrammes(data);
+      })
+      .catch(() => {
+        if (!cancelled) setProgrammes([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return (
     <AdminFormShell
@@ -47,7 +64,7 @@ export function CreateSchedulePage() {
             <MenuItem value="" disabled>
               {t("admin.selectOption")}
             </MenuItem>
-            {scheduleProgrammes.map((programme) => (
+            {programmes.map((programme) => (
               <MenuItem key={programme.id} value={programme.id}>
                 {programme.name[lang]} ({programme.abbreviation})
               </MenuItem>

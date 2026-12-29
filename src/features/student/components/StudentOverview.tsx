@@ -14,8 +14,9 @@ import School from "@mui/icons-material/School";
 import { Link } from "react-router";
 import { fetchCurrentUser } from "../../../api/authApi.ts";
 import type { AuthResponse } from "../../../api/authApi.ts";
-import { fetchEducation, getEducationStudyName, getStudySemesters } from "../../../api/educationApi.ts";
-import type { EducationDocument } from "../../../api/educationApi.ts";
+import { fetchProgrammeSchedule } from "../../../api/scheduleApi.ts";
+import type { ProgrammeSchedule } from "../../../api/scheduleApi.ts";
+import { SemesterBlock } from "../../education/components/ScheduleBlocks.tsx";
 import { useUser } from "../../../context/useUser.ts";
 import { DEFAULT_PHOTO_URL } from "../../../context/UserContext.ts";
 import { useLanguage } from "../../../i18n/useLanguage.ts";
@@ -43,9 +44,9 @@ export function StudentOverview() {
   const { t, lang } = useLanguage();
   const { user } = useUser();
   const [profile, setProfile] = useState<AuthResponse | null>(null);
-  const [education, setEducation] = useState<EducationDocument | null>(null);
-  const [educationLoading, setEducationLoading] = useState(true);
-  const [educationLoadFailed, setEducationLoadFailed] = useState(false);
+  const [programmeSchedule, setProgrammeSchedule] = useState<ProgrammeSchedule | null>(null);
+  const [scheduleLoading, setScheduleLoading] = useState(false);
+  const [scheduleLoadFailed, setScheduleLoadFailed] = useState(false);
 
   useEffect(() => {
     if (!user?.jwt) return;
@@ -62,47 +63,57 @@ export function StudentOverview() {
     };
   }, [user?.jwt, user?.name, user?.email, user?.photoUrl, user?.degree, user?.major]);
 
+  const degree = profile ? profile.degree : user?.degree;
+  const major = profile ? profile.major : user?.major;
+
   useEffect(() => {
+    if (!isDegreeKey(degree) || !major) {
+      setProgrammeSchedule(null);
+      setScheduleLoadFailed(false);
+      setScheduleLoading(false);
+      return;
+    }
     let cancelled = false;
-    setEducationLoading(true);
-    fetchEducation()
+    setScheduleLoading(true);
+    setScheduleLoadFailed(false);
+    fetchProgrammeSchedule(degree, major)
       .then((data) => {
         if (cancelled) return;
-        setEducation(data);
-        setEducationLoadFailed(false);
+        setProgrammeSchedule(data);
+        setScheduleLoadFailed(false);
       })
       .catch(() => {
-        if (!cancelled) setEducationLoadFailed(true);
+        if (cancelled) return;
+        setProgrammeSchedule(null);
+        setScheduleLoadFailed(true);
       })
       .finally(() => {
-        if (!cancelled) setEducationLoading(false);
+        if (!cancelled) setScheduleLoading(false);
       });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [degree, major]);
 
-  const degree = profile ? profile.degree : user?.degree;
-  const major = profile ? profile.major : user?.major;
   const name = profile?.name ?? user?.name ?? "";
   const facultyNumber = profile?.facultyNumber ?? user?.facultyNumber ?? null;
   const email = profile?.email ?? user?.email ?? null;
   const photoUrl = profile?.photoUrl ?? user?.photoUrl ?? null;
 
-  const study = useMemo(() => {
-    if (!education || !isDegreeKey(degree) || !major) return undefined;
-    return education[degree]?.degree?.[major];
-  }, [degree, major, education]);
-
   const totalCourses = useMemo(() => {
-    return Object.values(getStudySemesters(study)).reduce(
-      (sum, semester) => sum + (semester.classes?.length ?? 0),
-      0,
-    );
-  }, [study]);
+    if (!programmeSchedule) return 0;
+    return programmeSchedule.semesters.reduce((sum, semItem) => {
+      const unique = new Set<string>();
+      for (const entries of Object.values(semItem.schedule.days)) {
+        for (const entry of entries) unique.add(entry.subjectName.en);
+      }
+      return sum + unique.size;
+    }, 0);
+  }, [programmeSchedule]);
 
   const degreeLabel = isDegreeKey(degree) ? t(degreeLabelKeys[degree]) : (degree || "—");
-  const localizedMajor = study && major ? getEducationStudyName(study, major, lang) : (major || "—");
+  const localizedMajor =
+    programmeSchedule?.name?.[lang] || programmeSchedule?.name?.en || (major ?? "—");
 
   const infoRows: Array<[string, string]> = [
     [t("auth.fullName"), name],
@@ -187,46 +198,57 @@ export function StudentOverview() {
           {t("student.coursesTitle")}
         </Typography>
 
-        {educationLoading && (
-          <Box sx={{ display: "flex", justifyContent: "center", py: 5 }}>
-            <CircularProgress />
-          </Box>
-        )}
-
-        {!educationLoading && educationLoadFailed && (
-          <Alert severity="warning">{t("education.loadError")}</Alert>
-        )}
-
-        {!educationLoading && !educationLoadFailed && (!degree || !major) && (
+        {!degree || !major ? (
           <Alert severity="info">{t("student.noDegreeOrMajor")}</Alert>
-        )}
+        ) : (
+          <Stack spacing={3}>
+            <Paper elevation={1} sx={{ p: 3 }}>
+              <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ justifyContent: "space-between", alignItems: { xs: "flex-start", sm: "center" } }}>
+                <Box>
+                  <Typography variant="h6" component="h3" sx={{ fontWeight: 700 }}>
+                    {localizedMajor}
+                  </Typography>
+                  <Typography variant="body2" sx={{ color: "text.secondary" }}>
+                    {programmeSchedule && !scheduleLoading
+                      ? `${degreeLabel} · ${programmeSchedule.semesters.length} ${t("education.semestersLabel").toLowerCase()} · ${totalCourses} ${t("curricula.course").toLowerCase()}`
+                      : degreeLabel}
+                  </Typography>
+                </Box>
+                <Button
+                  component={Link}
+                  to={`/education/${isDegreeKey(degree) ? degreeRouteLevels[degree] : "bachelor"}/${encodeURIComponent(major)}`}
+                  variant="outlined"
+                  color="primary"
+                  startIcon={<School />}
+                >
+                  {t("student.viewProgramme")}
+                </Button>
+              </Stack>
+            </Paper>
 
-        {!educationLoading && !educationLoadFailed && degree && major && !study && (
-          <Alert severity="warning">{t("student.curriculumNotFound")}</Alert>
-        )}
-
-        {!educationLoading && !educationLoadFailed && study && isDegreeKey(degree) && major && (
-          <Paper elevation={1} sx={{ p: 3 }}>
-            <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ justifyContent: "space-between", alignItems: { xs: "flex-start", sm: "center" } }}>
-              <Box>
-                <Typography variant="h6" component="h3" sx={{ fontWeight: 700 }}>
-                  {localizedMajor}
-                </Typography>
-                <Typography variant="body2" sx={{ color: "text.secondary" }}>
-                  {degreeLabel} · {totalCourses} {t("curricula.course").toLowerCase()}
-                </Typography>
+            {scheduleLoading && (
+              <Box sx={{ display: "flex", justifyContent: "center", py: 5 }}>
+                <CircularProgress />
               </Box>
-              <Button
-                component={Link}
-                to={`/education/${degreeRouteLevels[degree]}/${encodeURIComponent(major)}`}
-                variant="outlined"
-                color="primary"
-                startIcon={<School />}
-              >
-                {t("student.viewProgramme")}
-              </Button>
-            </Stack>
-          </Paper>
+            )}
+
+            {!scheduleLoading && scheduleLoadFailed && (
+              <Alert severity="warning">{t("education.loadError")}</Alert>
+            )}
+
+            {!scheduleLoading && !scheduleLoadFailed && programmeSchedule && (
+              <Stack spacing={1.5}>
+                {programmeSchedule.semesters.map((item) => (
+                  <SemesterBlock
+                    key={`${programmeSchedule.id}-${item.season}-${item.semester}`}
+                    programmeId={programmeSchedule.id}
+                    item={item}
+                    defaultOpen={item === programmeSchedule.semesters[0]}
+                  />
+                ))}
+              </Stack>
+            )}
+          </Stack>
         )}
       </Box>
     </Stack>

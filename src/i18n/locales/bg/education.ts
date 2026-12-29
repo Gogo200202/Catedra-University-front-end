@@ -1,6 +1,4 @@
 export const education = {
-  "education.curricula": "Учебни планове",
-  "education.schedules": "Графици",
   "education.bachelor": "Бакалавърски програми",
   "education.master": "Магистърски програми",
   "education.doctoral": "Докторски програми",
@@ -16,8 +14,6 @@ export const education = {
   "education.careersTitle": "Кариерни възможности",
   "education.backToProgrammes": "Обратно към специалностите",
   "education.notFound": "Тази специалност не съществува или е била премахната.",
-  "education.curriculaTitle": "Учебни планове и графици",
-  "education.curriculaText": "Актуалните учебни планове по всички специалности, седмичните графици и изпитните сесии се поддържат в информационната система на катедрата. Студентите могат да експортират личната си програма в PDF формат.",
   "schedules.table.day": "Ден",
   "schedules.table.subject": "Дисциплина",
   "schedules.table.time": "Час",
@@ -31,9 +27,6 @@ export const education = {
   "schedules.types.lab": "Упражнение",
   "curricula.semesterLabel": "Семестър",
   "curricula.course": "Дисциплина",
-  "curricula.lectures": "Лекции/седм.",
-  "curricula.exercises": "Упражнения/седм.",
-  "curricula.ects": "Кредити",
   "curricula.exportCsv": "CSV",
   "curricula.exportPdf": "PDF",
 }

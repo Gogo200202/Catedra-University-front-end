@@ -46,8 +46,6 @@ const navItems: NavItem[] = [
       { labelKey: "education.bachelor", path: "/education/bachelor" },
       { labelKey: "education.master", path: "/education/master" },
       { labelKey: "education.doctoral", path: "/education/doctoral" },
-      { labelKey: "education.curricula", path: "/education/curricula" },
-      { labelKey: "education.schedules", path: "/education/schedules" },
     ],
   },
   {

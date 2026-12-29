@@ -21,7 +21,6 @@ const quickLinks: { labelKey: TranslationKey; path: string }[] = [
   { labelKey: "aboutUs.department", path: "/about" },
   { labelKey: "nav.teachers", path: "/teachers" },
   { labelKey: "education.bachelor", path: "/education/bachelor" },
-  { labelKey: "education.curricula", path: "/education/curricula" },
   { labelKey: "research.projects", path: "/research/projects" },
   { labelKey: "nav.news", path: "/news" },
 ];

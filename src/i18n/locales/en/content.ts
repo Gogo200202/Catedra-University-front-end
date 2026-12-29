@@ -40,8 +40,6 @@ export const content = {
   "pages.bachelorSubtitle": "Four-year degree courses after secondary education",
   "pages.masterSubtitle": "Postgraduate programmes for further specialization",
   "pages.doctoralSubtitle": "Doctoral studies in the scientific majors of the department",
-  "pages.curriculaSubtitle": "Full curricula by semester for every degree course",
-  "pages.schedulesSubtitle": "Weekly teaching schedules of the department",
   "pages.projectsSubtitle": "Current and completed research projects of the department",
   "pages.publicationsSubtitle": "Selected scientific publications of the academic staff",
   "pages.umisSubtitle": "Academic records, schedules and electronic services for students",

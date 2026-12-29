@@ -28,12 +28,6 @@ const EducationDegreeDetailPage = lazy(() =>
     default: m.EducationDegreeDetailPage,
   })),
 );
-const CurriculaPage = lazy(() =>
-  import("./routes/mainPages/CurriculaPage.tsx").then((m) => ({ default: m.CurriculaPage })),
-);
-const SchedulesPage = lazy(() =>
-  import("./routes/mainPages/SchedulesPage.tsx").then((m) => ({ default: m.SchedulesPage })),
-);
 const ProjectsPage = lazy(() =>
   import("./routes/mainPages/ProjectsPage.tsx").then((m) => ({ default: m.ProjectsPage })),
 );
@@ -143,10 +137,10 @@ export const router = createBrowserRouter([
           return { Component: EducationIndex };
         },
       },
+      { path: "/education/curricula", Component: NotFoundPage },
+      { path: "/education/schedules", Component: NotFoundPage },
       { path: "/education/:level", Component: EducationPage },
       { path: "/education/:level/:id", Component: EducationDegreeDetailPage },
-      { path: "/education/curricula", Component: CurriculaPage },
-      { path: "/education/schedules", Component: SchedulesPage },
       {
         path: "/research",
         lazy: async () => {

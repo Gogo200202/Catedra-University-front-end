@@ -1,6 +1,4 @@
 export const education = {
-  "education.curricula": "Curricula",
-  "education.schedules": "Schedules",
   "education.bachelor": "Bachelor Programmes",
   "education.master": "Master Programmes",
   "education.doctoral": "Doctoral Programmes",
@@ -16,8 +14,6 @@ export const education = {
   "education.careersTitle": "Career opportunities",
   "education.backToProgrammes": "Back to programmes",
   "education.notFound": "This degree course does not exist or has been removed.",
-  "education.curriculaTitle": "Curricula and schedules",
-  "education.curriculaText": "Current curricula for all degree courses, weekly schedules and exam sessions are maintained in the department information system. Students can export their personal programme in PDF format.",
   "schedules.table.day": "Day",
   "schedules.table.subject": "Subject",
   "schedules.table.time": "Time",
@@ -31,9 +27,6 @@ export const education = {
   "schedules.types.lab": "Lab",
   "curricula.semesterLabel": "Semester",
   "curricula.course": "Course",
-  "curricula.lectures": "Lectures/w",
-  "curricula.exercises": "Exercises/w",
-  "curricula.ects": "ECTS",
   "curricula.exportCsv": "CSV",
   "curricula.exportPdf": "PDF",
 }
